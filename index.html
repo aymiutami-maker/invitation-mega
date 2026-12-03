@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>The Wedding of Ainul & Mega</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- LAPISAN BACKGROUND PARALLAX: tekstur kertas bergerak sedikit lebih lambat dari konten -->
+  <div class="bg-layer" aria-hidden="true"><div class="bg-layer-inner"></div></div>
+
+  <!-- ============ AUDIO ============ -->
+  <audio id="bgMusic" loop>
+    <!-- Taruh file musik di folder audio/ dengan nama music.mp3 -->
+    <source src="audio/kompres_lagu.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ============ FLOATING MUSIC BUTTON ============ -->
+  <button id="musicBtn" aria-label="Play/Pause music">
+    <svg id="musicIconPlay" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+    <svg id="musicIconPause" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+  </button>
+
+  <!-- ============ AUTOPLAY: PROGRESS BAR + KONTROL (tampil setelah undangan dibuka) ============ -->
+  <div id="autoProgress" aria-hidden="true"><div class="ap-bar"></div></div>
+  <div id="autoControls" role="group" aria-label="Kontrol scroll otomatis" data-state="idle">
+    <button id="apPlay" type="button" aria-label="Putar scroll otomatis" title="Putar">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <button id="apPause" type="button" aria-label="Jeda scroll otomatis" title="Jeda" hidden>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+    </button>
+    <button id="apStop" type="button" aria-label="Hentikan scroll otomatis" title="Stop" hidden>
+      <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+    </button>
+  </div>
+
+  <!-- ============ COVER ============ -->
+  <div id="cover">
+    <div class="cover-frame">
+      <div class="cover-frame-inner">
+
+        <div class="cover-label">THE WEDDING OF</div>
+        <div class="cover-photo">
+          <div class="photo-clip">
+            <img src="images/cover/cover.jpg" alt="Foto Pengantin">
+          </div>
+          <img class="photo-frame-img" src="images/bingkai.png" alt="">
+        </div>
+        <div class="cover-title reveal-words">Ainul &amp; Mega</div>
+        <div class="cover-sub">
+          We invite you to celebrate our wedding
+        </div>
+        <div class="cover-guest">Kepada Yth. Bapak/Ibu/Saudara/i<br><span id="guestName">Tamu Undangan</span></div>
+        <button class="btn-open" id="openBtn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 3 7v6c0 5 4 9 9 9s9-4 9-9V7l-9-5zm0 2.2 7 3.9v4.9c0 3.9-3.1 7.1-7 7.1s-7-3.2-7-7.1V8.1l7-3.9z"/></svg>
+          Buka Undangan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ISI UNDANGAN ============ -->
+  <div id="invitation">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <h1 class="reveal">We're Getting Married</h1>
+      <p class="reveal reveal-delay-1">19 . 12 . 2026</p>
+    </div>
+
+    <!-- PROFIL PENGANTIN -->
+    <section id="mempelai">
+      <div class="framed">
+        <div class="framed-inner">
+
+          <div class="salam reveal">Assalamu'alaikum Wr. Wb.</div>
+          <p class="intro-text reveal reveal-delay-1">
+            Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i
+            serta kerabat sekalian untuk menghadiri acara pernikahan kami.
+          </p>
+
+          <!-- PENGANTIN PRIA -->
+          <div class="profile-block reveal">
+            <div class="profile-photo">
+              <div class="photo-clip">
+                <img src="images/isi/ainul.jpg" alt="M. Ainul Yaqin">
+              </div>
+              <img class="photo-frame-img" src="images/bingkai.png" alt="">
+              <a class="ig-badge" href="https://instagram.com/naqiy_lunia" target="_blank" rel="noopener" aria-label="Instagram Ainul">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.7 0 3 0 4.1.06 1.1.05 1.8.2 2.5.5.7.28 1.2.65 1.8 1.2.5.56.9 1.1 1.2 1.8.3.7.4 1.4.5 2.5.05 1.1.06 1.4.06 4.1s0 3-.06 4.1c-.05 1.1-.2 1.8-.5 2.5-.28.7-.65 1.2-1.2 1.8-.56.5-1.1.9-1.8 1.2-.7.3-1.4.4-2.5.5-1.1.05-1.4.06-4.1.06s-3 0-4.1-.06c-1.1-.05-1.8-.2-2.5-.5-.7-.28-1.2-.65-1.8-1.2-.5-.56-.9-1.1-1.2-1.8-.3-.7-.4-1.4-.5-2.5C2 15 2 14.7 2 12s0-3 .06-4.1c.05-1.1.2-1.8.5-2.5.28-.7.65-1.2 1.2-1.8.56-.5 1.1-.9 1.8-1.2.7-.3 1.4-.4 2.5-.5C9 2 9.3 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.4-8.4a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0z"/></svg>
+              </a>
+            </div>
+            <div class="profile-name reveal-words">M. Ainul Yaqin</div>
+            <div class="profile-fullname">(Ainul)</div>
+            <div class="profile-parents">
+              Putra dari<br>
+              Bapak Nasrudin &amp; Ibu Qoimah
+            </div>
+            <a class="profile-maps-btn" href="https://maps.google.com/maps?q=-7.013699054718018%2C109.64876556396484&z=17&hl=id" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg>
+              Lihat Lokasi
+            </a>
+          </div>
+
+          <div class="amp">&amp;</div>
+
+          <!-- PENGANTIN WANITA -->
+          <div class="profile-block reveal">
+            <div class="profile-photo">
+              <div class="photo-clip">
+                <img src="images/isi/mega.jpg" alt="Mega Utami">
+              </div>
+              <img class="photo-frame-img" src="images/bingkai.png" alt="">
+              <a class="ig-badge" href="https://instagram.com/megauutami_" target="_blank" rel="noopener" aria-label="Instagram Mega">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.7 0 3 0 4.1.06 1.1.05 1.8.2 2.5.5.7.28 1.2.65 1.8 1.2.5.56.9 1.1 1.2 1.8.3.7.4 1.4.5 2.5.05 1.1.06 1.4.06 4.1s0 3-.06 4.1c-.05 1.1-.2 1.8-.5 2.5-.28.7-.65 1.2-1.2 1.8-.56.5-1.1.9-1.8 1.2-.7.3-1.4.4-2.5.5-1.1.05-1.4.06-4.1.06s-3 0-4.1-.06c-1.1-.05-1.8-.2-2.5-.5-.7-.28-1.2-.65-1.8-1.2-.5-.56-.9-1.1-1.2-1.8-.3-.7-.4-1.4-.5-2.5C2 15 2 14.7 2 12s0-3 .06-4.1c.05-1.1.2-1.8.5-2.5.28-.7.65-1.2 1.2-1.8.56-.5 1.1-.9 1.8-1.2.7-.3 1.4-.4 2.5-.5C9 2 9.3 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.4-8.4a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0z"/></svg>
+              </a>
+            </div>
+            <div class="profile-name reveal-words">Mega Utami</div>
+            <div class="profile-fullname">(Mega)</div>
+            <div class="profile-parents">
+              Putri dari<br>
+              Bapak Suwandoyo &amp; Ibu Herni
+            </div>
+            <a class="profile-maps-btn" href="https://maps.app.goo.gl/kznwyQBVafnNRmr86?g_st=iw" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg>
+              Lihat Lokasi
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ACARA & COUNTDOWN -->
+    <section id="acara">
+      <div class="framed">
+        <div class="framed-inner">
+          <div class="eyebrow reveal">SAVE THE DATE</div>
+          <div class="section-title reveal">Acara Kami</div>
+
+          <div class="countdown-wrap reveal reveal-delay-1">
+            <div class="countdown">
+              <div class="cd-box"><div class="cd-num" id="cd-days">00</div><div class="cd-label">Hari</div></div>
+              <div class="cd-box"><div class="cd-num" id="cd-hours">00</div><div class="cd-label">Jam</div></div>
+              <div class="cd-box"><div class="cd-num" id="cd-mins">00</div><div class="cd-label">Menit</div></div>
+              <div class="cd-box"><div class="cd-num" id="cd-secs">00</div><div class="cd-label">Detik</div></div>
+            </div>
+          </div>
+
+          <div class="divider reveal-divider"></div>
+
+          <div class="event-card reveal" id="ramah-tamah">
+            <div class="event-icon reveal reveal-line reveal-delay-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9h16M7 4v3M17 4v3M6 7h12a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/></svg></div>
+            <div class="event-name reveal reveal-line reveal-delay-2">Ramah Tamah</div>
+            <div class="rt-split reveal reveal-line reveal-delay-3">
+              <div class="rt-item" tabindex="0">
+                <div class="rt-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></div>
+                <div class="rt-item-label">Pihak Pria</div>
+                <div class="rt-item-hint">sentuh untuk lihat</div>
+                <div class="rt-popup">
+                  <div class="rt-popup-date">Kamis, 17 Desember 2026</div>
+                  <div class="rt-popup-time">19:00 WIB - Selesai</div>
+                  <div class="rt-popup-loc">Kediaman Mempelai Pria<br>(Kutosari)</div>
+                  <a class="rt-popup-maps" href="https://maps.google.com/maps?q=-7.013699054718018%2C109.64876556396484&z=17&hl=id" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg>
+                    Lihat Lokasi
+                  </a>
+                </div>
+              </div>
+              <div class="rt-divider-v"></div>
+              <div class="rt-item" tabindex="0">
+                <div class="rt-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></div>
+                <div class="rt-item-label">Pihak Wanita</div>
+                <div class="rt-item-hint">sentuh untuk lihat</div>
+                <div class="rt-popup">
+                  <div class="rt-popup-date">Kamis - Jumat, 17 - 18 Desember 2026</div>
+                  <div class="rt-popup-time">19:00 WIB - Selesai</div>
+                  <div class="rt-popup-loc">Kediaman Mempelai Wanita<br>(Karangsari)</div>
+                  <a class="rt-popup-maps" href="https://maps.app.goo.gl/kznwyQBVafnNRmr86?g_st=iw" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg>
+                    Lihat Lokasi
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="event-card reveal" id="akad">
+            <div class="event-icon reveal reveal-line reveal-delay-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9h16M7 4v3M17 4v3M6 7h12a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/></svg></div>
+            <div class="event-name reveal reveal-line reveal-delay-2">Akad Nikah</div>
+            <div class="event-date reveal reveal-line reveal-delay-3">Sabtu, 19 Desember 2026</div>
+            <div class="event-time reveal reveal-line reveal-delay-4">07:00 WIB - Selesai</div>
+            <div class="event-loc reveal reveal-line reveal-delay-5">Kediaman Mempelai Wanita<br>(Karangsari)</div>
+          </div>
+
+          <div class="event-card reveal" id="resepsi">
+            <div class="event-icon reveal reveal-line reveal-delay-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9h16M7 4v3M17 4v3M6 7h12a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/></svg></div>
+            <div class="event-name reveal reveal-line reveal-delay-2">Resepsi</div>
+            <div class="event-date reveal reveal-line reveal-delay-3">Sabtu, 19 Desember 2026</div>
+            <div class="event-time reveal reveal-line reveal-delay-4">14:00 WIB - Selesai</div>
+            <div class="event-loc reveal reveal-line reveal-delay-5">Kediaman Mempelai Wanita<br>(Karangsari)</div>
+          </div>
+
+          <div id="lokasi">
+            <div class="divider reveal-divider"></div>
+
+            <div class="reveal reveal-line reveal-delay-2">
+              <a class="maps-btn" href="https://maps.app.goo.gl/kznwyQBVafnNRmr86?g_st=iw" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg>
+            Lokasi Akad &amp; Resepsi (Karangsari)
+          </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERI -->
+    <section id="galeri">
+      <div class="framed">
+        <div class="framed-inner">
+          <div class="eyebrow reveal">MOMENT</div>
+          <div class="section-title reveal">Galeri Kami</div>
+
+          <div class="gallery-bento" id="galleryScroll"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP -->
+    <section id="rsvp">
+      <div class="framed">
+        <div class="framed-inner">
+          <div class="eyebrow reveal">RSVP</div>
+          <div class="section-title reveal">Konfirmasi Kehadiran</div>
+
+          <form id="rsvpForm">
+            <div class="form-group">
+              <label for="rsvpName">Nama</label>
+              <input type="text" id="rsvpName" name="nama" required maxlength="60" placeholder="Nama lengkap">
+            </div>
+            <div class="form-group">
+              <label for="rsvpGuests">Jumlah Tamu</label>
+              <input type="number" id="rsvpGuests" name="jumlahTamu" min="1" value="1" required>
+            </div>
+            <div class="form-group">
+              <label for="rsvpStatus">Status Kehadiran</label>
+              <select id="rsvpStatus" name="status" required>
+                <option value="Hadir">Hadir</option>
+                <option value="Tidak Hadir">Tidak Hadir</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="rsvpMessage">Ucapan &amp; Doa</label>
+              <textarea id="rsvpMessage" name="pesan" required maxlength="300" placeholder="Tulis ucapan dan doa terbaik untuk kami..."></textarea>
+              <div class="char-count" id="msgCount">0 / 300</div>
+            </div>
+            <button type="submit" class="btn-submit" id="rsvpSubmitBtn">Kirim Konfirmasi</button>
+            <div id="formStatus"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- AMPLOP DIGITAL -->
+    <section id="hadiah">
+      <div class="framed">
+        <div class="framed-inner">
+          <div class="eyebrow reveal">WEDDING GIFT</div>
+          <div class="section-title reveal">Wedding Gift</div>
+          <p class="intro-text reveal reveal-delay-1" style="margin-bottom:16px;">
+            Doa restu Anda merupakan karunia yang sangat berarti bagi kami.
+            Jika ingin memberi tanda kasih, kami sediakan pilihan berikut.
+          </p>
+
+          <div class="gift-card reveal reveal-delay-1">
+            <div class="gift-bank">BANK BCA</div>
+            <div class="gift-number">1234 5678 90</div>
+            <div class="gift-owner">a.n. M. Ainul Yaqin</div>
+            <button class="btn-copy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              Salin Nomor Rekening
+            </button>
+          </div>
+
+          <div class="gift-card reveal reveal-delay-2">
+            <div class="gift-bank">BANK MANDIRI</div>
+            <div class="gift-number">0987 6543 21</div>
+            <div class="gift-owner">a.n. Mega Utami</div>
+            <button class="btn-copy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              Salin Nomor Rekening
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUKU TAMU -->
+    <section id="bukutamu">
+      <div class="framed">
+        <div class="framed-inner">
+          <div class="eyebrow reveal">GUESTBOOK</div>
+          <div class="section-title reveal">Ucapan &amp; Doa</div>
+          <div id="wishList">
+            <div class="wish-empty">Jadilah yang pertama mengirimkan ucapan &amp; doa 🤍</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      <span class="script-font">Ainul &amp; Mega</span>
+      Terima kasih atas doa &amp; restu yang diberikan.<br>
+      Wassalamu'alaikum Wr. Wb.
+    </div>
+
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox">
+    <button id="lightboxClose" aria-label="Tutup">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <button id="lbPrev" class="lb-nav" aria-label="Foto sebelumnya">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <img id="lightboxImg" src="" alt="Preview foto">
+    <button id="lbNext" class="lb-nav" aria-label="Foto berikutnya">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+    <div class="lb-counter" id="lbCounter">1 / 10</div>
+  </div>
+
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
