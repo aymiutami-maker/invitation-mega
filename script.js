@@ -754,7 +754,7 @@
 
   // ---- Mulai otomatis setelah "Buka Undangan" ----
   apSetState('idle');
-  document.addEventListener('invitation:opened', startAutoScroll);
+  //document.addEventListener('invitation:opened', startAutoScroll);
 
   /* ============================================================
      14. PARALLAX BACKGROUND
