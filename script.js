@@ -411,7 +411,7 @@
   // Ambil seluruh ucapan dari Google Sheet (via doGet pada Apps Script)
   function loadWishesFromSheet(){
     if (loadedWishesOnce) return;
-    if (!scriptURL || scriptURL.indexOf('https://script.google.com/macros/s/AKfycbxkI08fxFhxeeBrYOB3PZKtOQkq9GFjr5xDljtlzHa_U1kLNjETC_WCewl4siLy9ZWc/exec') !== -1) {
+    if (!scriptURL || scriptURL.indexOf('https://script.google.com') !== -1) {
       // scriptURL belum diisi, lewati pemanggilan fetch
       return;
     }
