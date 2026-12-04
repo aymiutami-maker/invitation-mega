@@ -244,7 +244,7 @@
      6. RSVP FORM -> GOOGLE APPS SCRIPT (GOOGLE SHEETS)
   ============================================================ */
   // GANTI URL DI BAWAH INI DENGAN URL WEB APP GOOGLE APPS SCRIPT KAMU
-  const scriptURL = 'https://script.google.com/macros/s/AKfycbxDJgyE89JzYtXFwYfZDjWBJ1VVEofaCGwNS9dRc8UhvVY9UORulR6lrGQayrZhG_d5/exec';
+  const scriptURL = 'https://script.google.com/macros/s/AKfycbysYUwR3Yt61E79OVOiNwmgzVR_NXVkAFjfomtADbJBHWXKFGvRJwfWhDkr7WQaiFw/exec';
 
   var rsvpForm = document.getElementById('rsvpForm');
   var formStatus = document.getElementById('formStatus');
@@ -411,7 +411,7 @@
   // Ambil seluruh ucapan dari Google Sheet (via doGet pada Apps Script)
   function loadWishesFromSheet(){
     if (loadedWishesOnce) return;
-    if (!scriptURL || scriptURL.indexOf('URL_GOOGLE_APPS_SCRIPT_KAMU') !== -1) {
+    if (!scriptURL || scriptURL.indexOf('https://script.google.com/macros/s/AKfycbysYUwR3Yt61E79OVOiNwmgzVR_NXVkAFjfomtADbJBHWXKFGvRJwfWhDkr7WQaiFw/exec') !== -1) {
       // scriptURL belum diisi, lewati pemanggilan fetch
       return;
     }
