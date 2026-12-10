@@ -470,13 +470,7 @@
   /* ============================================================
      9. INIT: muat semua ucapan buku tamu saat halaman dibuka
   ============================================================ */
-  loadWishesFromSheet()if (loadedWishesOnce) return;
-  if (!scriptURL || !scriptURL.startsWith('https://script.google.com')) {
-    console.warn('scriptURL belum valid, skip load wishes');
-    return;
-  }
-  loadedWishesOnce = true;
-  ...
+  loadWishesFromSheet()
 
   /* ============================================================
      10. REVEAL — IntersectionObserver
