@@ -411,7 +411,7 @@
   // Ambil seluruh ucapan dari Google Sheet (via doGet pada Apps Script)
   function loadWishesFromSheet(){
     if (loadedWishesOnce) return;
-    if (!scriptURL || scriptURL.indexOf('https://script.google.com') !== -1) {
+    if (!scriptURL || scriptURL.indexOf('https://script.google.com') !=== -1) {
       // scriptURL belum diisi, lewati pemanggilan fetch
       return;
     }
@@ -470,7 +470,13 @@
   /* ============================================================
      9. INIT: muat semua ucapan buku tamu saat halaman dibuka
   ============================================================ */
-  loadWishesFromSheet();
+  loadWishesFromSheet()if (loadedWishesOnce) return;
+  if (!scriptURL || !scriptURL.startsWith('https://script.google.com')) {
+    console.warn('scriptURL belum valid, skip load wishes');
+    return;
+  }
+  loadedWishesOnce = true;
+  ...
 
   /* ============================================================
      10. REVEAL — IntersectionObserver
